@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 
 const AddNote = ({notes, setNotes}) => {
-    const [text, setText] = useState([]);
+    const [text, setText] = useState("");
     // useEffect(() => {
     //     localStorage.setItem("notes", JSON.stringify(notes))
     // }, [notes])
@@ -17,10 +17,11 @@ const AddNote = ({notes, setNotes}) => {
         ...notes,
         {id: Date.now(), 
             text: text,
-        completed: false}
+        completed: false,
+      createdAt: Date.now()}
     ]);
 
-    
+    setText("")
   }
   return (
     <div className="flex flex-col item-center">
